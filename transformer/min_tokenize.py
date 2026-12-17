@@ -24,7 +24,7 @@ class MinTokenizer:
 
     def __init__(self, chars: list[str] | None = None):
         # itos: id -> token, stoi: token -> id
-        self.itos: list[str] = list(self.SPECIALS) + (list(chars) if chars else [])
+        self.itos: list[str] = list(self.SPECIALS) + (list(chars) if chars else []) # 下标是id，value是token
         self.stoi: dict[str, int] = {tok: i for i, tok in enumerate(self.itos)}
 
     # ---------- 构建 ----------
@@ -32,7 +32,7 @@ class MinTokenizer:
     def fit(cls, text: str) -> "MinTokenizer":
         """从语料中统计字符表（按字典序排序保证可复现）。"""
         chars = sorted(set(text))
-        tok = cls(chars)
+        tok = cls(chars) # 构建一个分词器
         # 未收录进词表的字符统一映射到 <unk>
         return tok
 

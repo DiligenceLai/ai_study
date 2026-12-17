@@ -15,9 +15,9 @@ from min_model import MinTransformer
 from min_tokenize import MinTokenizer
 
 text = "春眠不觉晓，处处闻啼鸟。"
-tok = MinTokenizer.fit(text)
+tok = MinTokenizer.fit(text) # 构建一个分词器
 ids = torch.tensor([tok.encode(text)], dtype=torch.long)
-print(f"1. min_tokenize : 文本 -> ids {tuple(ids.shape)}  {ids.tolist()[0]}")
+print(f"1. min_tokenize : 文本 {text} -> ids {tuple(ids.shape)}  {ids.tolist()[0]}")
 
 V, D, H = tok.vocab_size, 32, 4
 emb = MinEmbedding(V, max_len=64, d_model=D)
