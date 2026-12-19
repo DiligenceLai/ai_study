@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 *.pt
+
+# agent runtime memory
+agent/*_memory.json
